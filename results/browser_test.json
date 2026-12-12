@@ -1,0 +1,12 @@
+{
+  "browser_errors": [],
+  "mobile_overflow": false,
+  "checks": [
+    "custom replay",
+    "acknowledgement",
+    "model view",
+    "CIC replay",
+    "NSL replay",
+    "mobile render"
+  ]
+}

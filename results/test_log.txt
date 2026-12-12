@@ -1,0 +1,26 @@
+test_all_scenarios (test_system.DataTests.test_all_scenarios) ... ok
+test_cic_identifiers_excluded (test_system.DataTests.test_cic_identifiers_excluded) ... ok
+test_episode_isolation (test_system.DataTests.test_episode_isolation) ... ok
+test_fpr_definition (test_system.DataTests.test_fpr_definition) ... ok
+test_invalid_percent_rejected (test_system.DataTests.test_invalid_percent_rejected) ... ok
+test_missing_schema_rejected (test_system.DataTests.test_missing_schema_rejected) ... ok
+test_nsl_features_exclude_labels (test_system.DataTests.test_nsl_features_exclude_labels) ... ok
+test_outage_nan_preserved (test_system.DataTests.test_outage_nan_preserved) ... ok
+test_reproducible (test_system.DataTests.test_reproducible) ... ok
+test_unknown_status_rejected (test_system.DataTests.test_unknown_status_rejected) ... ok
+test_csrf_rejected (test_system.HTTPTests.test_csrf_rejected) ... ok
+test_html_asset (test_system.HTTPTests.test_html_asset) ... ok
+test_invalid_upload (test_system.HTTPTests.test_invalid_upload) ... ok
+test_no_path_traversal (test_system.HTTPTests.test_no_path_traversal) ... ok
+test_status (test_system.HTTPTests.test_status) ... ok
+test_upload_and_history (test_system.HTTPTests.test_upload_and_history) ... ok
+test_benchmark_models (test_system.ServiceTests.test_benchmark_models) ... ok
+test_label_not_input (test_system.ServiceTests.test_label_not_input) ... ok
+test_outage_alert (test_system.ServiceTests.test_outage_alert) ... ok
+test_persist_and_ack (test_system.ServiceTests.test_persist_and_ack) ... ok
+test_predict_without_labels (test_system.ServiceTests.test_predict_without_labels) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 19.959s
+
+OK

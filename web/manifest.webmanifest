@@ -1,0 +1,15 @@
+{
+  "id": "/",
+  "name": "NMPAS · Network Monitoring",
+  "short_name": "NMPAS",
+  "description": "University network monitoring and machine learning demonstration. Simulated and benchmark traffic data.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f7f8",
+  "theme_color": "#102b36",
+  "icons": [
+    {"src":"/icons/nmpas-192.png","sizes":"192x192","type":"image/png","purpose":"any maskable"},
+    {"src":"/icons/nmpas-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}

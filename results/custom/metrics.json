@@ -1,0 +1,1093 @@
+{
+  "dataset": "custom",
+  "split": "60/20/20, stratified disjoint scenario episodes, seed 42",
+  "seed": 42,
+  "features": [
+    "round_trip_time_ms",
+    "packet_loss_rate_percent",
+    "jitter_average_ms",
+    "interface_utilization_percent",
+    "bytes_per_second",
+    "response_time_ms",
+    "device_reachability_status",
+    "throughput_mbps",
+    "packets_per_second"
+  ],
+  "categorical_features": [],
+  "cleaning": {
+    "input_rows": 4200,
+    "unique_unambiguous_rows": 4200,
+    "removed_duplicates_or_conflicts": 0,
+    "test_feature_vector_overlap": 120,
+    "test_overlap_removed": 0,
+    "overlap_policy": "Distinct timestamped independent episodes retained; repeated all-zero outage vectors are valid measurements of the same deterministic state."
+  },
+  "source_type": "synthetic scenarios",
+  "counts": {
+    "train": 2520,
+    "validation": 840,
+    "test": 840
+  },
+  "class_counts": {
+    "train": {
+      "Normal": 360,
+      "Congestion": 360,
+      "High Latency": 360,
+      "Jitter Instability": 360,
+      "Suspicious Abnormal Traffic": 360,
+      "Packet Loss Event": 360,
+      "Device Unavailable": 360
+    },
+    "validation": {
+      "Jitter Instability": 120,
+      "Suspicious Abnormal Traffic": 120,
+      "Packet Loss Event": 120,
+      "Congestion": 120,
+      "Device Unavailable": 120,
+      "Normal": 120,
+      "High Latency": 120
+    },
+    "test": {
+      "Packet Loss Event": 120,
+      "Device Unavailable": 120,
+      "Jitter Instability": 120,
+      "Normal": 120,
+      "High Latency": 120,
+      "Congestion": 120,
+      "Suspicious Abnormal Traffic": 120
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "models": {
+    "random_forest": {
+      "validation": {
+        "accuracy": 0.9964285714285714,
+        "precision_macro": 0.9964482487209761,
+        "recall_macro": 0.9964285714285717,
+        "f1_macro": 0.9964334904954535,
+        "anomaly_precision": 1.0,
+        "anomaly_recall": 1.0,
+        "anomaly_f1": 1.0,
+        "false_positive_rate": 0.0,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            119,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            119,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9875518672199171,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.9916666666666667,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916666666666667,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.99581589958159,
+            "support": 120.0
+          },
+          "accuracy": 0.9964285714285714,
+          "macro avg": {
+            "precision": 0.9964482487209761,
+            "recall": 0.9964285714285717,
+            "f1-score": 0.9964334904954535,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9964482487209759,
+            "recall": 0.9964285714285714,
+            "f1-score": 0.9964334904954534,
+            "support": 840.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.9964285714285714,
+        "precision_macro": 0.9964580873671783,
+        "recall_macro": 0.9964285714285713,
+        "f1_macro": 0.9964284468974312,
+        "anomaly_precision": 1.0,
+        "anomaly_recall": 0.9986111111111111,
+        "anomaly_f1": 0.9993050729673384,
+        "false_positive_rate": 0.0,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            118,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            119,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 1.0,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9915966386554622,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 0.9917355371900827,
+            "recall": 1.0,
+            "f1-score": 0.995850622406639,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9875518672199171,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "accuracy": 0.9964285714285714,
+          "macro avg": {
+            "precision": 0.9964580873671783,
+            "recall": 0.9964285714285713,
+            "f1-score": 0.9964284468974312,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9964580873671783,
+            "recall": 0.9964285714285714,
+            "f1-score": 0.9964284468974312,
+            "support": 840.0
+          }
+        }
+      },
+      "fit_seconds": 0.5107225700000981,
+      "test_inference_seconds": 0.1102515919999405,
+      "milliseconds_per_record_batch": 0.1312518952380244
+    },
+    "decision_tree": {
+      "validation": {
+        "accuracy": 0.9821428571428571,
+        "precision_macro": 0.9824793388429752,
+        "recall_macro": 0.9821428571428571,
+        "f1_macro": 0.9821850942376746,
+        "anomaly_precision": 0.995850622406639,
+        "anomaly_recall": 1.0,
+        "anomaly_f1": 0.997920997920998,
+        "false_positive_rate": 0.025,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            117,
+            0,
+            0,
+            0,
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            116,
+            0,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            117,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            4,
+            115
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 0.9669421487603306,
+            "recall": 0.975,
+            "f1-score": 0.970954356846473,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 1.0,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9830508474576272,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 1.0,
+            "recall": 0.975,
+            "f1-score": 0.9873417721518988,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1-score": 0.9795918367346939,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 0.9504132231404959,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9543568464730291,
+            "support": 120.0
+          },
+          "accuracy": 0.9821428571428571,
+          "macro avg": {
+            "precision": 0.9824793388429752,
+            "recall": 0.9821428571428571,
+            "f1-score": 0.9821850942376746,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9824793388429752,
+            "recall": 0.9821428571428571,
+            "f1-score": 0.9821850942376745,
+            "support": 840.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.9785714285714285,
+        "precision_macro": 0.9786948645960049,
+        "recall_macro": 0.9785714285714286,
+        "f1_macro": 0.9785377697886234,
+        "anomaly_precision": 0.9958217270194986,
+        "anomaly_recall": 0.9930555555555556,
+        "anomaly_f1": 0.9944367176634215,
+        "false_positive_rate": 0.025,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            116,
+            0,
+            1,
+            0,
+            1,
+            1,
+            1
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            119,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            117,
+            0,
+            3
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            2,
+            118,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2,
+            5,
+            112
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 0.9830508474576272,
+            "recall": 0.9666666666666667,
+            "f1-score": 0.9747899159663865,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 0.9916666666666667,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.9916666666666667,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 0.9590163934426229,
+            "recall": 0.975,
+            "f1-score": 0.9669421487603306,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.9516129032258065,
+            "recall": 0.9833333333333333,
+            "f1-score": 0.9672131147540983,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 0.9655172413793104,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9491525423728814,
+            "support": 120.0
+          },
+          "accuracy": 0.9785714285714285,
+          "macro avg": {
+            "precision": 0.9786948645960049,
+            "recall": 0.9785714285714286,
+            "f1-score": 0.9785377697886234,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9786948645960049,
+            "recall": 0.9785714285714285,
+            "f1-score": 0.9785377697886234,
+            "support": 840.0
+          }
+        }
+      },
+      "fit_seconds": 0.05436825500009945,
+      "test_inference_seconds": 0.006718991000070673,
+      "milliseconds_per_record_batch": 0.007998798809607945
+    },
+    "knn": {
+      "validation": {
+        "accuracy": 0.9452380952380952,
+        "precision_macro": 0.9482181199988041,
+        "recall_macro": 0.9452380952380954,
+        "f1_macro": 0.9453798446583785,
+        "anomaly_precision": 0.9807692307692307,
+        "anomaly_recall": 0.9916666666666667,
+        "anomaly_f1": 0.9861878453038674,
+        "false_positive_rate": 0.11666666666666667,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            115,
+            0,
+            0,
+            4,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            119,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            106,
+            3,
+            11
+          ],
+          [
+            11,
+            0,
+            0,
+            0,
+            5,
+            104,
+            0
+          ],
+          [
+            10,
+            0,
+            0,
+            0,
+            0,
+            0,
+            110
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 0.8450704225352113,
+            "recall": 1.0,
+            "f1-score": 0.916030534351145,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 1.0,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9787234042553191,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.99581589958159,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 0.9464285714285714,
+            "recall": 0.8833333333333333,
+            "f1-score": 0.9137931034482759,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.9369369369369369,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9004329004329005,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 0.9090909090909091,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9128630705394191,
+            "support": 120.0
+          },
+          "accuracy": 0.9452380952380952,
+          "macro avg": {
+            "precision": 0.9482181199988041,
+            "recall": 0.9452380952380954,
+            "f1-score": 0.9453798446583785,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9482181199988041,
+            "recall": 0.9452380952380952,
+            "f1-score": 0.9453798446583785,
+            "support": 840.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.944047619047619,
+        "precision_macro": 0.9452592836739179,
+        "recall_macro": 0.9440476190476191,
+        "f1_macro": 0.9443007601232154,
+        "anomaly_precision": 0.9707112970711297,
+        "anomaly_recall": 0.9666666666666667,
+        "anomaly_f1": 0.9686847599164927,
+        "false_positive_rate": 0.175,
+        "labels": [
+          "Congestion",
+          "Device Unavailable",
+          "High Latency",
+          "Jitter Instability",
+          "Normal",
+          "Packet Loss Event",
+          "Suspicious Abnormal Traffic"
+        ],
+        "confusion_matrix": [
+          [
+            119,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            119,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            99,
+            5,
+            16
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            16,
+            104,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            112
+          ]
+        ],
+        "per_class": {
+          "Congestion": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.99581589958159,
+            "support": 120.0
+          },
+          "Device Unavailable": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "High Latency": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 120.0
+          },
+          "Jitter Instability": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1-score": 0.99581589958159,
+            "support": 120.0
+          },
+          "Normal": {
+            "precision": 0.8048780487804879,
+            "recall": 0.825,
+            "f1-score": 0.8148148148148148,
+            "support": 120.0
+          },
+          "Packet Loss Event": {
+            "precision": 0.9369369369369369,
+            "recall": 0.8666666666666667,
+            "f1-score": 0.9004329004329005,
+            "support": 120.0
+          },
+          "Suspicious Abnormal Traffic": {
+            "precision": 0.875,
+            "recall": 0.9333333333333333,
+            "f1-score": 0.9032258064516129,
+            "support": 120.0
+          },
+          "accuracy": 0.944047619047619,
+          "macro avg": {
+            "precision": 0.9452592836739179,
+            "recall": 0.9440476190476191,
+            "f1-score": 0.9443007601232154,
+            "support": 840.0
+          },
+          "weighted avg": {
+            "precision": 0.9452592836739178,
+            "recall": 0.944047619047619,
+            "f1-score": 0.9443007601232156,
+            "support": 840.0
+          }
+        }
+      },
+      "fit_seconds": 0.0370493529999294,
+      "test_inference_seconds": 0.04377317800003766,
+      "milliseconds_per_record_batch": 0.052110926190521024
+    }
+  },
+  "best_validation_model": "random_forest",
+  "deployed_model": "random_forest",
+  "feature_importance": [
+    {
+      "feature": "packet_loss_rate_percent",
+      "importance": 0.17963039794643088
+    },
+    {
+      "feature": "jitter_average_ms",
+      "importance": 0.1550716115425658
+    },
+    {
+      "feature": "round_trip_time_ms",
+      "importance": 0.13331620238412262
+    },
+    {
+      "feature": "response_time_ms",
+      "importance": 0.11211413934850993
+    },
+    {
+      "feature": "interface_utilization_percent",
+      "importance": 0.09558895195101724
+    },
+    {
+      "feature": "packets_per_second",
+      "importance": 0.09403376125945438
+    },
+    {
+      "feature": "throughput_mbps",
+      "importance": 0.05618815205759755
+    },
+    {
+      "feature": "bytes_per_second",
+      "importance": 0.05463185453775324
+    },
+    {
+      "feature": "missingindicator_round_trip_time_ms",
+      "importance": 0.044726310211709135
+    },
+    {
+      "feature": "missingindicator_jitter_average_ms",
+      "importance": 0.03228382339252952
+    },
+    {
+      "feature": "device_reachability_status",
+      "importance": 0.023754492649755092
+    },
+    {
+      "feature": "missingindicator_response_time_ms",
+      "importance": 0.018660302718554653
+    }
+  ],
+  "isolation_forest": {
+    "threshold": 0.5275545732167253,
+    "calibration": "95th percentile of normal validation novelty scores",
+    "test": {
+      "accuracy": 0.8738095238095238,
+      "precision_macro": 0.7585090640029597,
+      "recall_macro": 0.8881944444444445,
+      "f1_macro": 0.7973342073637059,
+      "anomaly_precision": 0.9827044025157232,
+      "anomaly_recall": 0.8680555555555556,
+      "anomaly_f1": 0.9218289085545722,
+      "false_positive_rate": 0.09166666666666666,
+      "labels": [
+        "Abnormal Traffic",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          625,
+          95
+        ],
+        [
+          11,
+          109
+        ]
+      ],
+      "per_class": {
+        "Abnormal Traffic": {
+          "precision": 0.9827044025157232,
+          "recall": 0.8680555555555556,
+          "f1-score": 0.9218289085545722,
+          "support": 720.0
+        },
+        "Normal": {
+          "precision": 0.5343137254901961,
+          "recall": 0.9083333333333333,
+          "f1-score": 0.6728395061728395,
+          "support": 120.0
+        },
+        "accuracy": 0.8738095238095238,
+        "macro avg": {
+          "precision": 0.7585090640029597,
+          "recall": 0.8881944444444445,
+          "f1-score": 0.7973342073637059,
+          "support": 840.0
+        },
+        "weighted avg": {
+          "precision": 0.9186485915120765,
+          "recall": 0.8738095238095238,
+          "f1-score": 0.8862589939286104,
+          "support": 840.0
+        }
+      }
+    }
+  },
+  "fixed_threshold_baseline": {
+    "rules": "unreachable OR RTT >100ms OR loss >5% OR jitter >20ms OR utilization >85%",
+    "test": {
+      "accuracy": 0.8071428571428572,
+      "precision_macro": 0.7127659574468085,
+      "recall_macro": 0.8875,
+      "f1_macro": 0.7351271809964263,
+      "anomaly_precision": 1.0,
+      "anomaly_recall": 0.775,
+      "anomaly_f1": 0.8732394366197183,
+      "false_positive_rate": 0.0,
+      "labels": [
+        "Abnormal Traffic",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          558,
+          162
+        ],
+        [
+          0,
+          120
+        ]
+      ],
+      "per_class": {
+        "Abnormal Traffic": {
+          "precision": 1.0,
+          "recall": 0.775,
+          "f1-score": 0.8732394366197183,
+          "support": 720.0
+        },
+        "Normal": {
+          "precision": 0.425531914893617,
+          "recall": 1.0,
+          "f1-score": 0.5970149253731343,
+          "support": 120.0
+        },
+        "accuracy": 0.8071428571428572,
+        "macro avg": {
+          "precision": 0.7127659574468085,
+          "recall": 0.8875,
+          "f1-score": 0.7351271809964263,
+          "support": 840.0
+        },
+        "weighted avg": {
+          "precision": 0.9179331306990881,
+          "recall": 0.8071428571428572,
+          "f1-score": 0.8337787921559205,
+          "support": 840.0
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "data/custom/performance.csv": "8b47220c160b4502333bbfef35f10cdb66f03e9e23f61ff6575be84cbb9f60f6"
+  }
+}

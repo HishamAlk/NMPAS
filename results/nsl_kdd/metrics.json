@@ -1,0 +1,959 @@
+{
+  "dataset": "nsl_kdd",
+  "split": "Official KDDTrain+ training source; 20% validation; official KDDTest+ held out",
+  "seed": 42,
+  "features": [
+    "duration",
+    "protocol_type",
+    "service",
+    "flag",
+    "src_bytes",
+    "dst_bytes",
+    "land",
+    "wrong_fragment",
+    "urgent",
+    "hot",
+    "num_failed_logins",
+    "logged_in",
+    "num_compromised",
+    "root_shell",
+    "su_attempted",
+    "num_root",
+    "num_file_creations",
+    "num_shells",
+    "num_access_files",
+    "num_outbound_cmds",
+    "is_host_login",
+    "is_guest_login",
+    "count",
+    "srv_count",
+    "serror_rate",
+    "srv_serror_rate",
+    "rerror_rate",
+    "srv_rerror_rate",
+    "same_srv_rate",
+    "diff_srv_rate",
+    "srv_diff_host_rate",
+    "dst_host_count",
+    "dst_host_srv_count",
+    "dst_host_same_srv_rate",
+    "dst_host_diff_srv_rate",
+    "dst_host_same_src_port_rate",
+    "dst_host_srv_diff_host_rate",
+    "dst_host_serror_rate",
+    "dst_host_srv_serror_rate",
+    "dst_host_rerror_rate",
+    "dst_host_srv_rerror_rate"
+  ],
+  "categorical_features": [
+    "protocol_type",
+    "service",
+    "flag"
+  ],
+  "cleaning": {
+    "input_rows": 125973,
+    "unique_unambiguous_rows": 125950,
+    "removed_duplicates_or_conflicts": 23,
+    "test_overlap_removed": 660
+  },
+  "source_type": "public benchmark mirror",
+  "counts": {
+    "train": 100760,
+    "validation": 25190,
+    "test": 21884
+  },
+  "class_counts": {
+    "train": {
+      "Normal": 53869,
+      "Abnormal Traffic": 46891
+    },
+    "validation": {
+      "Normal": 13467,
+      "Abnormal Traffic": 11723
+    },
+    "test": {
+      "Abnormal Traffic": 12278,
+      "Normal": 9606
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "models": {
+    "random_forest": {
+      "validation": {
+        "accuracy": 0.9983723699880905,
+        "precision_macro": 0.9984235529792537,
+        "recall_macro": 0.9983065349078761,
+        "f1_macro": 0.9983643397915851,
+        "anomaly_precision": 0.9991454452230388,
+        "anomaly_recall": 0.997355625693082,
+        "anomaly_f1": 0.9982497331910353,
+        "false_positive_rate": 0.000742555877329769,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            11692,
+            31
+          ],
+          [
+            10,
+            13457
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9991454452230388,
+            "recall": 0.997355625693082,
+            "f1-score": 0.9982497331910353,
+            "support": 11723.0
+          },
+          "Normal": {
+            "precision": 0.9977016607354685,
+            "recall": 0.9992574441226703,
+            "f1-score": 0.9984789463921351,
+            "support": 13467.0
+          },
+          "accuracy": 0.9983723699880905,
+          "macro avg": {
+            "precision": 0.9984235529792537,
+            "recall": 0.9983065349078761,
+            "f1-score": 0.9983643397915851,
+            "support": 25190.0
+          },
+          "weighted avg": {
+            "precision": 0.9983735736194616,
+            "recall": 0.9983723699880905,
+            "f1-score": 0.998372274444676,
+            "support": 25190.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.7761835130689088,
+        "precision_macro": 0.8182793826875102,
+        "recall_macro": 0.7977283127566908,
+        "f1_macro": 0.7747759966560188,
+        "anomaly_precision": 0.968511934992382,
+        "anomaly_recall": 0.6212738230982244,
+        "anomaly_f1": 0.7569713208296119,
+        "false_positive_rate": 0.025817197584842806,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            7628,
+            4650
+          ],
+          [
+            248,
+            9358
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.968511934992382,
+            "recall": 0.6212738230982244,
+            "f1-score": 0.7569713208296119,
+            "support": 12278.0
+          },
+          "Normal": {
+            "precision": 0.6680468303826385,
+            "recall": 0.9741828024151572,
+            "f1-score": 0.7925806724824257,
+            "support": 9606.0
+          },
+          "accuracy": 0.7761835130689088,
+          "macro avg": {
+            "precision": 0.8182793826875102,
+            "recall": 0.7977283127566908,
+            "f1-score": 0.7747759966560188,
+            "support": 21884.0
+          },
+          "weighted avg": {
+            "precision": 0.8366225274397774,
+            "recall": 0.7761835130689088,
+            "f1-score": 0.7726020753524108,
+            "support": 21884.0
+          }
+        }
+      },
+      "fit_seconds": 7.376457396999967,
+      "test_inference_seconds": 0.3065295370001877,
+      "milliseconds_per_record_batch": 0.014007015947732942
+    },
+    "decision_tree": {
+      "validation": {
+        "accuracy": 0.9968638348551012,
+        "precision_macro": 0.9968847164537652,
+        "recall_macro": 0.9968128276714667,
+        "f1_macro": 0.9968485026672406,
+        "anomaly_precision": 0.9971818958155423,
+        "anomaly_recall": 0.9960760897381217,
+        "anomaly_f1": 0.9966286860410533,
+        "false_positive_rate": 0.002450434395188238,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            11677,
+            46
+          ],
+          [
+            33,
+            13434
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9971818958155423,
+            "recall": 0.9960760897381217,
+            "f1-score": 0.9966286860410533,
+            "support": 11723.0
+          },
+          "Normal": {
+            "precision": 0.9965875370919881,
+            "recall": 0.9975495656048118,
+            "f1-score": 0.9970683192934279,
+            "support": 13467.0
+          },
+          "accuracy": 0.9968638348551012,
+          "macro avg": {
+            "precision": 0.9968847164537652,
+            "recall": 0.9968128276714667,
+            "f1-score": 0.9968485026672406,
+            "support": 25190.0
+          },
+          "weighted avg": {
+            "precision": 0.9968641415904488,
+            "recall": 0.9968638348551012,
+            "f1-score": 0.9968637214126184,
+            "support": 25190.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.8075763114604277,
+        "precision_macro": 0.832496791738029,
+        "recall_macro": 0.8244364955971584,
+        "f1_macro": 0.8073064246714707,
+        "anomaly_precision": 0.9590303857972005,
+        "anomaly_recall": 0.6863495683336048,
+        "anomaly_f1": 0.8000949442202706,
+        "false_positive_rate": 0.037476577139287946,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            8427,
+            3851
+          ],
+          [
+            360,
+            9246
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9590303857972005,
+            "recall": 0.6863495683336048,
+            "f1-score": 0.8000949442202706,
+            "support": 12278.0
+          },
+          "Normal": {
+            "precision": 0.7059631976788577,
+            "recall": 0.962523422860712,
+            "f1-score": 0.814517905122671,
+            "support": 9606.0
+          },
+          "accuracy": 0.8075763114604277,
+          "macro avg": {
+            "precision": 0.832496791738029,
+            "recall": 0.8244364955971584,
+            "f1-score": 0.8073064246714707,
+            "support": 21884.0
+          },
+          "weighted avg": {
+            "precision": 0.8479463331073449,
+            "recall": 0.8075763114604277,
+            "f1-score": 0.8064259149033476,
+            "support": 21884.0
+          }
+        }
+      },
+      "fit_seconds": 2.829942677999952,
+      "test_inference_seconds": 0.06838018299981741,
+      "milliseconds_per_record_batch": 0.003124665646125818
+    },
+    "knn": {
+      "validation": {
+        "accuracy": 0.9956728860658992,
+        "precision_macro": 0.9956493344142872,
+        "recall_macro": 0.9956548066184145,
+        "f1_macro": 0.9956520689245959,
+        "anomaly_precision": 0.995308768338451,
+        "anomaly_recall": 0.9953936705621428,
+        "anomaly_f1": 0.9953512176397833,
+        "false_positive_rate": 0.00408405732531373,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            11669,
+            54
+          ],
+          [
+            55,
+            13412
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.995308768338451,
+            "recall": 0.9953936705621428,
+            "f1-score": 0.9953512176397833,
+            "support": 11723.0
+          },
+          "Normal": {
+            "precision": 0.9959899004901233,
+            "recall": 0.9959159426746863,
+            "f1-score": 0.9959529202094085,
+            "support": 13467.0
+          },
+          "accuracy": 0.9956728860658992,
+          "macro avg": {
+            "precision": 0.9956493344142872,
+            "recall": 0.9956548066184145,
+            "f1-score": 0.9956520689245959,
+            "support": 25190.0
+          },
+          "weighted avg": {
+            "precision": 0.9956729131056828,
+            "recall": 0.9956728860658992,
+            "f1-score": 0.9956728980091817,
+            "support": 25190.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.7756351672454761,
+        "precision_macro": 0.8175421961867846,
+        "recall_macro": 0.7971376858079653,
+        "f1_macro": 0.7742340335264344,
+        "anomaly_precision": 0.9673940624207054,
+        "anomaly_recall": 0.6210294836292556,
+        "anomaly_f1": 0.7564484126984127,
+        "false_positive_rate": 0.026754112013325004,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            7625,
+            4653
+          ],
+          [
+            257,
+            9349
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9673940624207054,
+            "recall": 0.6210294836292556,
+            "f1-score": 0.7564484126984127,
+            "support": 12278.0
+          },
+          "Normal": {
+            "precision": 0.6676903299528639,
+            "recall": 0.973245887986675,
+            "f1-score": 0.7920196543544561,
+            "support": 9606.0
+          },
+          "accuracy": 0.7756351672454761,
+          "macro avg": {
+            "precision": 0.8175421961867846,
+            "recall": 0.7971376858079653,
+            "f1-score": 0.7742340335264344,
+            "support": 21884.0
+          },
+          "weighted avg": {
+            "precision": 0.8358388598029899,
+            "recall": 0.7756351672454761,
+            "f1-score": 0.7720624388064347,
+            "support": 21884.0
+          }
+        }
+      },
+      "fit_seconds": 1.4400527990001137,
+      "test_inference_seconds": 12.203016797000146,
+      "milliseconds_per_record_batch": 0.5576227744927867
+    }
+  },
+  "best_validation_model": "random_forest",
+  "deployed_model": "random_forest",
+  "feature_importance": [
+    {
+      "feature": "src_bytes",
+      "importance": 0.15623780026795447
+    },
+    {
+      "feature": "dst_bytes",
+      "importance": 0.08773080879634475
+    },
+    {
+      "feature": "flag_SF",
+      "importance": 0.07445405903642742
+    },
+    {
+      "feature": "dst_host_srv_count",
+      "importance": 0.07341857304238869
+    },
+    {
+      "feature": "logged_in",
+      "importance": 0.05994708179834392
+    },
+    {
+      "feature": "dst_host_same_srv_rate",
+      "importance": 0.048734898512521434
+    },
+    {
+      "feature": "same_srv_rate",
+      "importance": 0.043652316620805244
+    },
+    {
+      "feature": "dst_host_srv_serror_rate",
+      "importance": 0.04194218113623337
+    },
+    {
+      "feature": "diff_srv_rate",
+      "importance": 0.0411779794406386
+    },
+    {
+      "feature": "count",
+      "importance": 0.02965717665205018
+    },
+    {
+      "feature": "dst_host_same_src_port_rate",
+      "importance": 0.024002551755989948
+    },
+    {
+      "feature": "dst_host_srv_diff_host_rate",
+      "importance": 0.023514046437921852
+    },
+    {
+      "feature": "service_http",
+      "importance": 0.023451690713518367
+    },
+    {
+      "feature": "dst_host_diff_srv_rate",
+      "importance": 0.022609985887216823
+    },
+    {
+      "feature": "protocol_type_icmp",
+      "importance": 0.022436070477446984
+    },
+    {
+      "feature": "dst_host_serror_rate",
+      "importance": 0.018797257835399775
+    },
+    {
+      "feature": "flag_S0",
+      "importance": 0.01851633254454732
+    },
+    {
+      "feature": "dst_host_count",
+      "importance": 0.016648561274812377
+    },
+    {
+      "feature": "service_private",
+      "importance": 0.015049963725936625
+    },
+    {
+      "feature": "srv_count",
+      "importance": 0.014941333820330157
+    },
+    {
+      "feature": "service_ecr_i",
+      "importance": 0.013040508987552707
+    },
+    {
+      "feature": "dst_host_rerror_rate",
+      "importance": 0.01274127174791795
+    },
+    {
+      "feature": "protocol_type_tcp",
+      "importance": 0.01032178376647202
+    },
+    {
+      "feature": "srv_serror_rate",
+      "importance": 0.010173635242207364
+    },
+    {
+      "feature": "serror_rate",
+      "importance": 0.009824313151504727
+    },
+    {
+      "feature": "service_eco_i",
+      "importance": 0.009746634552257003
+    },
+    {
+      "feature": "dst_host_srv_rerror_rate",
+      "importance": 0.009171740013622224
+    },
+    {
+      "feature": "hot",
+      "importance": 0.008309890769172304
+    },
+    {
+      "feature": "srv_diff_host_rate",
+      "importance": 0.0080521983773093
+    },
+    {
+      "feature": "num_compromised",
+      "importance": 0.006597508210843748
+    },
+    {
+      "feature": "protocol_type_udp",
+      "importance": 0.005697328348154288
+    },
+    {
+      "feature": "service_domain_u",
+      "importance": 0.005467943321634131
+    },
+    {
+      "feature": "service_ftp_data",
+      "importance": 0.00441959184436602
+    },
+    {
+      "feature": "flag_REJ",
+      "importance": 0.004367723858635476
+    },
+    {
+      "feature": "srv_rerror_rate",
+      "importance": 0.004177450623219703
+    },
+    {
+      "feature": "wrong_fragment",
+      "importance": 0.003106812113931492
+    },
+    {
+      "feature": "duration",
+      "importance": 0.002906514934295923
+    },
+    {
+      "feature": "rerror_rate",
+      "importance": 0.002896881561076119
+    },
+    {
+      "feature": "flag_RSTR",
+      "importance": 0.002715586339987419
+    },
+    {
+      "feature": "service_other",
+      "importance": 0.001713707434795976
+    },
+    {
+      "feature": "service_urp_i",
+      "importance": 0.0015240237773885524
+    },
+    {
+      "feature": "service_smtp",
+      "importance": 0.0012738053274000277
+    },
+    {
+      "feature": "service_ftp",
+      "importance": 0.0009966603767503847
+    },
+    {
+      "feature": "is_guest_login",
+      "importance": 0.0008981231613768274
+    },
+    {
+      "feature": "service_telnet",
+      "importance": 0.0004773020878926741
+    },
+    {
+      "feature": "service_finger",
+      "importance": 0.0003183328864762652
+    },
+    {
+      "feature": "flag_S1",
+      "importance": 0.00030025197483918086
+    },
+    {
+      "feature": "flag_RSTO",
+      "importance": 0.00025163575100638425
+    },
+    {
+      "feature": "service_IRC",
+      "importance": 0.00020409154469761353
+    },
+    {
+      "feature": "num_root",
+      "importance": 0.00019878625726738752
+    },
+    {
+      "feature": "num_failed_logins",
+      "importance": 0.00019550472485752553
+    },
+    {
+      "feature": "service_uucp",
+      "importance": 0.000141337514941859
+    },
+    {
+      "feature": "service_auth",
+      "importance": 0.00012510030360251924
+    },
+    {
+      "feature": "num_file_creations",
+      "importance": 0.00012153040398587104
+    },
+    {
+      "feature": "service_time",
+      "importance": 9.237956274318891e-05
+    },
+    {
+      "feature": "service_X11",
+      "importance": 5.782529207878586e-05
+    },
+    {
+      "feature": "flag_S2",
+      "importance": 5.1398191752596845e-05
+    },
+    {
+      "feature": "flag_OTH",
+      "importance": 5.0675753469646056e-05
+    },
+    {
+      "feature": "root_shell",
+      "importance": 4.846466145111595e-05
+    },
+    {
+      "feature": "service_ntp_u",
+      "importance": 3.532606992190559e-05
+    },
+    {
+      "feature": "flag_SH",
+      "importance": 2.3110110384391207e-05
+    },
+    {
+      "feature": "flag_RSTOS0",
+      "importance": 2.241298352160191e-05
+    },
+    {
+      "feature": "service_pop_3",
+      "importance": 2.2348004680983584e-05
+    },
+    {
+      "feature": "su_attempted",
+      "importance": 2.0474317902185036e-05
+    },
+    {
+      "feature": "service_pm_dump",
+      "importance": 1.8569914580740813e-05
+    },
+    {
+      "feature": "service_red_i",
+      "importance": 1.750340595036888e-05
+    },
+    {
+      "feature": "service_gopher",
+      "importance": 1.5733461550349714e-05
+    },
+    {
+      "feature": "num_access_files",
+      "importance": 1.4042613422162148e-05
+    },
+    {
+      "feature": "service_tim_i",
+      "importance": 1.3719793294696162e-05
+    },
+    {
+      "feature": "service_domain",
+      "importance": 1.325704400609203e-05
+    },
+    {
+      "feature": "service_tftp_u",
+      "importance": 1.1049439055147122e-05
+    },
+    {
+      "feature": "service_ssh",
+      "importance": 1.0863687630404156e-05
+    },
+    {
+      "feature": "land",
+      "importance": 7.537941984537074e-06
+    },
+    {
+      "feature": "urgent",
+      "importance": 7.273958755255336e-06
+    },
+    {
+      "feature": "flag_S3",
+      "importance": 6.850632743359464e-06
+    },
+    {
+      "feature": "service_mtp",
+      "importance": 5.3877397894675464e-06
+    },
+    {
+      "feature": "service_urh_i",
+      "importance": 5.27890790861496e-06
+    },
+    {
+      "feature": "service_imap4",
+      "importance": 4.37726317887711e-06
+    },
+    {
+      "feature": "service_nntp",
+      "importance": 4.37234706169753e-06
+    },
+    {
+      "feature": "service_rje",
+      "importance": 3.9010355252676535e-06
+    },
+    {
+      "feature": "service_echo",
+      "importance": 3.6757935822205723e-06
+    },
+    {
+      "feature": "num_shells",
+      "importance": 3.331225190062896e-06
+    },
+    {
+      "feature": "service_netstat",
+      "importance": 3.257923812344091e-06
+    },
+    {
+      "feature": "service_discard",
+      "importance": 2.377991374261995e-06
+    },
+    {
+      "feature": "service_netbios_ssn",
+      "importance": 2.073566484075477e-06
+    },
+    {
+      "feature": "service_courier",
+      "importance": 1.4225848257822883e-06
+    },
+    {
+      "feature": "service_daytime",
+      "importance": 1.0289885173454147e-06
+    },
+    {
+      "feature": "service_link",
+      "importance": 9.399865568985984e-07
+    },
+    {
+      "feature": "service_ctf",
+      "importance": 6.216374091872403e-07
+    },
+    {
+      "feature": "service_whois",
+      "importance": 4.524326818119575e-07
+    },
+    {
+      "feature": "service_sql_net",
+      "importance": 1.4766997614030645e-07
+    },
+    {
+      "feature": "service_name",
+      "importance": 8.737183838878957e-08
+    },
+    {
+      "feature": "service_uucp_path",
+      "importance": 8.260574639818733e-08
+    },
+    {
+      "feature": "service_klogin",
+      "importance": 6.584869673587149e-08
+    },
+    {
+      "feature": "service_Z39_50",
+      "importance": 2.866622383206975e-08
+    },
+    {
+      "feature": "service_login",
+      "importance": 1.958465260534521e-08
+    },
+    {
+      "feature": "service_nnsp",
+      "importance": 1.9543281530138498e-08
+    },
+    {
+      "feature": "service_iso_tsap",
+      "importance": 1.5322316979773116e-08
+    },
+    {
+      "feature": "service_remote_job",
+      "importance": 1.120196902579968e-08
+    },
+    {
+      "feature": "service_http_443",
+      "importance": 9.98951317865303e-09
+    },
+    {
+      "feature": "service_systat",
+      "importance": 8.794265449204559e-09
+    },
+    {
+      "feature": "service_vmnet",
+      "importance": 2.2638723486826217e-09
+    },
+    {
+      "feature": "service_sunrpc",
+      "importance": 1.88144855122954e-09
+    },
+    {
+      "feature": "service_ldap",
+      "importance": 8.151828371117998e-10
+    },
+    {
+      "feature": "service_supdup",
+      "importance": 5.657886938130175e-10
+    },
+    {
+      "feature": "service_shell",
+      "importance": 2.1451189105659154e-10
+    },
+    {
+      "feature": "service_kshell",
+      "importance": 1.0323466002182696e-10
+    },
+    {
+      "feature": "service_csnet_ns",
+      "importance": 7.54187885896547e-11
+    },
+    {
+      "feature": "service_bgp",
+      "importance": 6.997917427566704e-11
+    },
+    {
+      "feature": "service_hostnames",
+      "importance": 6.093434120891555e-11
+    },
+    {
+      "feature": "service_printer",
+      "importance": 1.1986577277915752e-11
+    },
+    {
+      "feature": "service_netbios_dgm",
+      "importance": 6.1172384074815645e-12
+    },
+    {
+      "feature": "service_pop_2",
+      "importance": 3.3590932910138876e-18
+    },
+    {
+      "feature": "service_efs",
+      "importance": 1.5599282226669079e-18
+    },
+    {
+      "feature": "service_exec",
+      "importance": 8.3831872999599265e-19
+    },
+    {
+      "feature": "num_outbound_cmds",
+      "importance": 0.0
+    },
+    {
+      "feature": "is_host_login",
+      "importance": 0.0
+    },
+    {
+      "feature": "service_aol",
+      "importance": 0.0
+    },
+    {
+      "feature": "service_harvest",
+      "importance": 0.0
+    },
+    {
+      "feature": "service_http_2784",
+      "importance": 0.0
+    },
+    {
+      "feature": "service_http_8001",
+      "importance": 0.0
+    },
+    {
+      "feature": "service_netbios_ns",
+      "importance": 0.0
+    }
+  ],
+  "isolation_forest": {
+    "threshold": 0.49290091420371096,
+    "calibration": "95th percentile of normal validation novelty scores",
+    "test": {
+      "accuracy": 0.7966550904770608,
+      "precision_macro": 0.8311042006684592,
+      "recall_macro": 0.8162215326882933,
+      "f1_macro": 0.7959057756076386,
+      "anomaly_precision": 0.9727053140096619,
+      "anomaly_recall": 0.6559700276918065,
+      "anomaly_f1": 0.7835392547913221,
+      "false_positive_rate": 0.023526962315219654,
+      "labels": [
+        "Abnormal Traffic",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          8054,
+          4224
+        ],
+        [
+          226,
+          9380
+        ]
+      ],
+      "per_class": {
+        "Abnormal Traffic": {
+          "precision": 0.9727053140096619,
+          "recall": 0.6559700276918065,
+          "f1-score": 0.7835392547913221,
+          "support": 12278.0
+        },
+        "Normal": {
+          "precision": 0.6895030873272567,
+          "recall": 0.9764730376847803,
+          "f1-score": 0.8082722964239551,
+          "support": 9606.0
+        },
+        "accuracy": 0.7966550904770608,
+        "macro avg": {
+          "precision": 0.8311042006684592,
+          "recall": 0.8162215326882933,
+          "f1-score": 0.7959057756076386,
+          "support": 21884.0
+        },
+        "weighted avg": {
+          "precision": 0.8483934610800701,
+          "recall": 0.7966550904770608,
+          "f1-score": 0.7943958439853941,
+          "support": 21884.0
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "data/raw/nsl_kdd/KDDTrain+.txt": "1b86d2f957b33082081bba410fe129b475efebcc13c9014c3f447c8271aadf95",
+    "/workspace/scratch/954ceeaa585e/nmpas/data/raw/nsl_kdd/KDDTest+.txt": "fa46b0935342616aa83b7c2578db355b6a7aaabbc492248172c7a1e8b7ab8f84"
+  }
+}

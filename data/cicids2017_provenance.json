@@ -1,0 +1,65 @@
+[
+  {
+    "file": "Tuesday-WorkingHours.pcap_ISCX.csv",
+    "url": "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/Tuesday-WorkingHours.pcap_ISCX.csv?download=true",
+    "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+    "bytes": 135078995,
+    "original_rows": 445909,
+    "original_class_counts": {
+      "BENIGN": 432074,
+      "FTP-Patator": 7938,
+      "SSH-Patator": 5897
+    },
+    "sampled_rows": 17897,
+    "sampled_class_counts": {
+      "BENIGN": 6000,
+      "FTP-Patator": 6000,
+      "SSH-Patator": 5897
+    }
+  },
+  {
+    "file": "Wednesday-workingHours.pcap_ISCX.csv",
+    "url": "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/Wednesday-workingHours.pcap_ISCX.csv?download=true",
+    "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+    "bytes": 225166395,
+    "original_rows": 692703,
+    "original_class_counts": {
+      "BENIGN": 440031,
+      "DoS Hulk": 231073,
+      "DoS GoldenEye": 10293,
+      "DoS slowloris": 5796,
+      "DoS Slowhttptest": 5499,
+      "Heartbleed": 11
+    },
+    "sampled_rows": 29306,
+    "sampled_class_counts": {
+      "BENIGN": 6000,
+      "DoS GoldenEye": 6000,
+      "DoS Hulk": 6000,
+      "DoS slowloris": 5796,
+      "DoS Slowhttptest": 5499,
+      "Heartbleed": 11
+    }
+  },
+  {
+    "file": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+    "url": "https://huggingface.co/datasets/c01dsnap/CIC-IDS2017/resolve/main/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv?download=true",
+    "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+    "bytes": 77123859,
+    "original_rows": 225745,
+    "original_class_counts": {
+      "DDoS": 128027,
+      "BENIGN": 97718
+    },
+    "sampled_rows": 12000,
+    "sampled_class_counts": {
+      "BENIGN": 6000,
+      "DDoS": 6000
+    }
+  },
+  {
+    "prepared_file": "cicids2017_subset.csv.gz",
+    "sha256": "175f04abda38b4cbb5e5e9046fc8672364d742a19c7d62ce3d90a71b8c92eeb0",
+    "sampling": "Seed 42, at most 6000 rows per ORIGINAL class per capture file. Three-capture subset; not full CICIDS2017."
+  }
+]

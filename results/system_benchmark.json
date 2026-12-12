@@ -1,0 +1,34 @@
+{
+  "environment": "Linux-6.18.55-x86_64-with-glibc2.39",
+  "note": "Warm model, local SQLite, median of three runs; includes inference, evidence and committed storage. Processing excludes storage. No browser render or network time.",
+  "measurements": [
+    {
+      "rows": 1,
+      "repeats": 3,
+      "median_end_to_end_ms": 211.16333899999518,
+      "median_processing_ms": 204.61342500016144,
+      "records_per_second": 4.735670522808047
+    },
+    {
+      "rows": 100,
+      "repeats": 3,
+      "median_end_to_end_ms": 239.83254900008433,
+      "median_processing_ms": 227.79146199991374,
+      "records_per_second": 416.9575831842776
+    },
+    {
+      "rows": 1000,
+      "repeats": 3,
+      "median_end_to_end_ms": 474.37560200000917,
+      "median_processing_ms": 425.4022330001135,
+      "records_per_second": 2108.034215469582
+    },
+    {
+      "rows": 5000,
+      "repeats": 3,
+      "median_end_to_end_ms": 1465.4856430001928,
+      "median_processing_ms": 1163.0553190000228,
+      "records_per_second": 3411.838269369755
+    }
+  ]
+}

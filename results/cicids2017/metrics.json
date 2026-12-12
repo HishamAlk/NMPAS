@@ -1,0 +1,818 @@
+{
+  "dataset": "cicids2017",
+  "split": "Held-out capture file Friday; remaining capture(s) split 80/20 train/validation",
+  "seed": 42,
+  "features": [
+    "Flow Duration",
+    "Total Fwd Packets",
+    "Total Backward Packets",
+    "Total Length of Fwd Packets",
+    "Total Length of Bwd Packets",
+    "Fwd Packet Length Max",
+    "Fwd Packet Length Min",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Std",
+    "Bwd Packet Length Max",
+    "Bwd Packet Length Min",
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Std",
+    "Flow Bytes/s",
+    "Flow Packets/s",
+    "Flow IAT Mean",
+    "Flow IAT Std",
+    "Flow IAT Max",
+    "Flow IAT Min",
+    "Fwd IAT Total",
+    "Fwd IAT Mean",
+    "Fwd IAT Std",
+    "Fwd IAT Max",
+    "Fwd IAT Min",
+    "Bwd IAT Total",
+    "Bwd IAT Mean",
+    "Bwd IAT Std",
+    "Bwd IAT Max",
+    "Bwd IAT Min",
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Fwd URG Flags",
+    "Bwd URG Flags",
+    "Fwd Header Length",
+    "Bwd Header Length",
+    "Fwd Packets/s",
+    "Bwd Packets/s",
+    "Min Packet Length",
+    "Max Packet Length",
+    "Packet Length Mean",
+    "Packet Length Std",
+    "Packet Length Variance",
+    "FIN Flag Count",
+    "SYN Flag Count",
+    "RST Flag Count",
+    "PSH Flag Count",
+    "ACK Flag Count",
+    "URG Flag Count",
+    "CWE Flag Count",
+    "ECE Flag Count",
+    "Down/Up Ratio",
+    "Average Packet Size",
+    "Avg Fwd Segment Size",
+    "Avg Bwd Segment Size",
+    "Fwd Header Length.1",
+    "Fwd Avg Bytes/Bulk",
+    "Fwd Avg Packets/Bulk",
+    "Fwd Avg Bulk Rate",
+    "Bwd Avg Bytes/Bulk",
+    "Bwd Avg Packets/Bulk",
+    "Bwd Avg Bulk Rate",
+    "Subflow Fwd Packets",
+    "Subflow Fwd Bytes",
+    "Subflow Bwd Packets",
+    "Subflow Bwd Bytes",
+    "Init_Win_bytes_forward",
+    "Init_Win_bytes_backward",
+    "act_data_pkt_fwd",
+    "min_seg_size_forward",
+    "Active Mean",
+    "Active Std",
+    "Active Max",
+    "Active Min",
+    "Idle Mean",
+    "Idle Std",
+    "Idle Max",
+    "Idle Min"
+  ],
+  "categorical_features": [],
+  "cleaning": {
+    "input_rows": 59203,
+    "unique_unambiguous_rows": 52653,
+    "removed_duplicates_or_conflicts": 6550,
+    "test_overlap_removed": 0
+  },
+  "source_type": "public benchmark mirror",
+  "counts": {
+    "train": 32617,
+    "validation": 8155,
+    "test": 11881
+  },
+  "class_counts": {
+    "train": {
+      "Abnormal Traffic": 23271,
+      "Normal": 9346
+    },
+    "validation": {
+      "Abnormal Traffic": 5818,
+      "Normal": 2337
+    },
+    "test": {
+      "Abnormal Traffic": 6000,
+      "Normal": 5881
+    }
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "models": {
+    "random_forest": {
+      "validation": {
+        "accuracy": 0.9965665236051502,
+        "precision_macro": 0.9950539268327843,
+        "recall_macro": 0.9965696002240549,
+        "f1_macro": 0.9958079726140949,
+        "anomaly_precision": 0.998622115053393,
+        "anomaly_recall": 0.996562392574768,
+        "anomaly_f1": 0.9975911906400551,
+        "false_positive_rate": 0.0034231921266581087,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            5798,
+            20
+          ],
+          [
+            8,
+            2329
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.998622115053393,
+            "recall": 0.996562392574768,
+            "f1-score": 0.9975911906400551,
+            "support": 5818.0
+          },
+          "Normal": {
+            "precision": 0.9914857386121754,
+            "recall": 0.9965768078733419,
+            "f1-score": 0.9940247545881349,
+            "support": 2337.0
+          },
+          "accuracy": 0.9965665236051502,
+          "macro avg": {
+            "precision": 0.9950539268327843,
+            "recall": 0.9965696002240549,
+            "f1-score": 0.9958079726140949,
+            "support": 8155.0
+          },
+          "weighted avg": {
+            "precision": 0.9965770247108884,
+            "recall": 0.9965665236051502,
+            "f1-score": 0.9965691475924355,
+            "support": 8155.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.8094436495244508,
+        "precision_macro": 0.8581979749478964,
+        "recall_macro": 0.8112878053618999,
+        "f1_macro": 0.8033526267477316,
+        "anomaly_precision": 0.9928759894459103,
+        "anomaly_recall": 0.6271666666666667,
+        "anomaly_f1": 0.7687436159346271,
+        "false_positive_rate": 0.004591055942866859,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            3763,
+            2237
+          ],
+          [
+            27,
+            5854
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9928759894459103,
+            "recall": 0.6271666666666667,
+            "f1-score": 0.7687436159346271,
+            "support": 6000.0
+          },
+          "Normal": {
+            "precision": 0.7235199604498825,
+            "recall": 0.9954089440571331,
+            "f1-score": 0.837961637560836,
+            "support": 5881.0
+          },
+          "accuracy": 0.8094436495244508,
+          "macro avg": {
+            "precision": 0.8581979749478964,
+            "recall": 0.8112878053618999,
+            "f1-score": 0.8033526267477316,
+            "support": 11881.0
+          },
+          "weighted avg": {
+            "precision": 0.8595469088528929,
+            "recall": 0.8094436495244508,
+            "f1-score": 0.8030059831750727,
+            "support": 11881.0
+          }
+        }
+      },
+      "fit_seconds": 5.461640528000089,
+      "test_inference_seconds": 0.1537347220000811,
+      "milliseconds_per_record_batch": 0.012939543977786473
+    },
+    "decision_tree": {
+      "validation": {
+        "accuracy": 0.9948497854077253,
+        "precision_macro": 0.9938273103894861,
+        "recall_macro": 0.993574307113229,
+        "f1_macro": 0.9937007032347978,
+        "anomaly_precision": 0.9962199312714777,
+        "anomaly_recall": 0.996562392574768,
+        "anomaly_f1": 0.9963911324969926,
+        "false_positive_rate": 0.009413778348309799,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            5798,
+            20
+          ],
+          [
+            22,
+            2315
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9962199312714777,
+            "recall": 0.996562392574768,
+            "f1-score": 0.9963911324969926,
+            "support": 5818.0
+          },
+          "Normal": {
+            "precision": 0.9914346895074947,
+            "recall": 0.9905862216516902,
+            "f1-score": 0.9910102739726028,
+            "support": 2337.0
+          },
+          "accuracy": 0.9948497854077253,
+          "macro avg": {
+            "precision": 0.9938273103894861,
+            "recall": 0.993574307113229,
+            "f1-score": 0.9937007032347978,
+            "support": 8155.0
+          },
+          "weighted avg": {
+            "precision": 0.9948486118352511,
+            "recall": 0.9948497854077253,
+            "f1-score": 0.9948491255844851,
+            "support": 8155.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.807676121538591,
+        "precision_macro": 0.8547027264284408,
+        "recall_macro": 0.8094956498327949,
+        "f1_macro": 0.801703196792592,
+        "anomaly_precision": 0.9863838701230688,
+        "anomaly_recall": 0.6278333333333334,
+        "anomaly_f1": 0.7672879111925858,
+        "false_positive_rate": 0.008842033667743582,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            3767,
+            2233
+          ],
+          [
+            52,
+            5829
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9863838701230688,
+            "recall": 0.6278333333333334,
+            "f1-score": 0.7672879111925858,
+            "support": 6000.0
+          },
+          "Normal": {
+            "precision": 0.7230215827338129,
+            "recall": 0.9911579663322564,
+            "f1-score": 0.8361184823925984,
+            "support": 5881.0
+          },
+          "accuracy": 0.807676121538591,
+          "macro avg": {
+            "precision": 0.8547027264284408,
+            "recall": 0.8094956498327949,
+            "f1-score": 0.801703196792592,
+            "support": 11881.0
+          },
+          "weighted avg": {
+            "precision": 0.8560216436996858,
+            "recall": 0.807676121538591,
+            "f1-score": 0.8013584935701024,
+            "support": 11881.0
+          }
+        }
+      },
+      "fit_seconds": 2.0717188600001464,
+      "test_inference_seconds": 0.03891528600001948,
+      "milliseconds_per_record_batch": 0.0032754217658462655
+    },
+    "knn": {
+      "validation": {
+        "accuracy": 0.9895769466584917,
+        "precision_macro": 0.9888056243326679,
+        "recall_macro": 0.9856545714956888,
+        "f1_macro": 0.9872136216953782,
+        "anomaly_precision": 0.9905870272120486,
+        "anomaly_recall": 0.994843588862152,
+        "anomaly_f1": 0.9927107452191064,
+        "false_positive_rate": 0.0235344458707745,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            5788,
+            30
+          ],
+          [
+            55,
+            2282
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.9905870272120486,
+            "recall": 0.994843588862152,
+            "f1-score": 0.9927107452191064,
+            "support": 5818.0
+          },
+          "Normal": {
+            "precision": 0.9870242214532872,
+            "recall": 0.9764655541292255,
+            "f1-score": 0.9817164981716499,
+            "support": 2337.0
+          },
+          "accuracy": 0.9895769466584917,
+          "macro avg": {
+            "precision": 0.9888056243326679,
+            "recall": 0.9856545714956888,
+            "f1-score": 0.9872136216953782,
+            "support": 8155.0
+          },
+          "weighted avg": {
+            "precision": 0.9895660245071772,
+            "recall": 0.9895769466584917,
+            "f1-score": 0.9895600946550469,
+            "support": 8155.0
+          }
+        }
+      },
+      "test": {
+        "accuracy": 0.7373958421008333,
+        "precision_macro": 0.7538857761970912,
+        "recall_macro": 0.7386476506263107,
+        "f1_macro": 0.7337142579323421,
+        "anomaly_precision": 0.8211418376449598,
+        "anomaly_recall": 0.6136666666666667,
+        "anomaly_f1": 0.7024036627241511,
+        "false_positive_rate": 0.13637136541404524,
+        "labels": [
+          "Abnormal Traffic",
+          "Normal"
+        ],
+        "confusion_matrix": [
+          [
+            3682,
+            2318
+          ],
+          [
+            802,
+            5079
+          ]
+        ],
+        "per_class": {
+          "Abnormal Traffic": {
+            "precision": 0.8211418376449598,
+            "recall": 0.6136666666666667,
+            "f1-score": 0.7024036627241511,
+            "support": 6000.0
+          },
+          "Normal": {
+            "precision": 0.6866297147492226,
+            "recall": 0.8636286345859547,
+            "f1-score": 0.7650248531405333,
+            "support": 5881.0
+          },
+          "accuracy": 0.7373958421008333,
+          "macro avg": {
+            "precision": 0.7538857761970912,
+            "recall": 0.7386476506263107,
+            "f1-score": 0.7337142579323421,
+            "support": 11881.0
+          },
+          "weighted avg": {
+            "precision": 0.7545594123651155,
+            "recall": 0.7373958421008333,
+            "f1-score": 0.7334006512637306,
+            "support": 11881.0
+          }
+        }
+      },
+      "fit_seconds": 0.5117708600000697,
+      "test_inference_seconds": 0.933653712000023,
+      "milliseconds_per_record_batch": 0.07858376500294782
+    }
+  },
+  "best_validation_model": "random_forest",
+  "deployed_model": "random_forest",
+  "feature_importance": [
+    {
+      "feature": "Flow Duration",
+      "importance": 0.06527634851211069
+    },
+    {
+      "feature": "Fwd IAT Mean",
+      "importance": 0.05805595589896842
+    },
+    {
+      "feature": "Fwd IAT Total",
+      "importance": 0.050476548436391586
+    },
+    {
+      "feature": "Init_Win_bytes_backward",
+      "importance": 0.050310781085955575
+    },
+    {
+      "feature": "Fwd Packets/s",
+      "importance": 0.04975961852808313
+    },
+    {
+      "feature": "Fwd IAT Max",
+      "importance": 0.047121152685303445
+    },
+    {
+      "feature": "Flow Packets/s",
+      "importance": 0.03964395524564758
+    },
+    {
+      "feature": "Flow IAT Max",
+      "importance": 0.03920807561802389
+    },
+    {
+      "feature": "Flow IAT Mean",
+      "importance": 0.035656953190470714
+    },
+    {
+      "feature": "min_seg_size_forward",
+      "importance": 0.03363113137426269
+    },
+    {
+      "feature": "Min Packet Length",
+      "importance": 0.026154367426107536
+    },
+    {
+      "feature": "Flow IAT Std",
+      "importance": 0.02607082037995008
+    },
+    {
+      "feature": "Bwd Packets/s",
+      "importance": 0.02545452709732423
+    },
+    {
+      "feature": "Init_Win_bytes_forward",
+      "importance": 0.02503737843196316
+    },
+    {
+      "feature": "Bwd Packet Length Min",
+      "importance": 0.024855379874549523
+    },
+    {
+      "feature": "Packet Length Std",
+      "importance": 0.01985890220647291
+    },
+    {
+      "feature": "Packet Length Variance",
+      "importance": 0.01903625148629951
+    },
+    {
+      "feature": "Bwd Packet Length Std",
+      "importance": 0.0163704744339832
+    },
+    {
+      "feature": "Fwd Packet Length Max",
+      "importance": 0.015321310686765401
+    },
+    {
+      "feature": "Bwd IAT Total",
+      "importance": 0.014700995043433874
+    },
+    {
+      "feature": "Fwd Header Length",
+      "importance": 0.013946876610846513
+    },
+    {
+      "feature": "Fwd Header Length.1",
+      "importance": 0.013916673779945774
+    },
+    {
+      "feature": "Bwd Packet Length Mean",
+      "importance": 0.012820384760514236
+    },
+    {
+      "feature": "Fwd IAT Min",
+      "importance": 0.012202366805207294
+    },
+    {
+      "feature": "Subflow Bwd Bytes",
+      "importance": 0.012126999019812436
+    },
+    {
+      "feature": "Active Mean",
+      "importance": 0.011857443705371593
+    },
+    {
+      "feature": "Active Max",
+      "importance": 0.010934708052228218
+    },
+    {
+      "feature": "Active Min",
+      "importance": 0.010830688586903317
+    },
+    {
+      "feature": "Total Length of Bwd Packets",
+      "importance": 0.010692153882982494
+    },
+    {
+      "feature": "Avg Bwd Segment Size",
+      "importance": 0.010199583934686047
+    },
+    {
+      "feature": "Bwd Packet Length Max",
+      "importance": 0.01019740504334741
+    },
+    {
+      "feature": "Subflow Fwd Bytes",
+      "importance": 0.009903290944146444
+    },
+    {
+      "feature": "Flow Bytes/s",
+      "importance": 0.009803982934991917
+    },
+    {
+      "feature": "Subflow Bwd Packets",
+      "importance": 0.0097315400412319
+    },
+    {
+      "feature": "Fwd Packet Length Std",
+      "importance": 0.009645155542634102
+    },
+    {
+      "feature": "Fwd Packet Length Min",
+      "importance": 0.009303681854908055
+    },
+    {
+      "feature": "Subflow Fwd Packets",
+      "importance": 0.008587236919151848
+    },
+    {
+      "feature": "Average Packet Size",
+      "importance": 0.008411909136991604
+    },
+    {
+      "feature": "SYN Flag Count",
+      "importance": 0.008098494393504603
+    },
+    {
+      "feature": "Max Packet Length",
+      "importance": 0.008010674342193538
+    },
+    {
+      "feature": "Fwd Packet Length Mean",
+      "importance": 0.007903680651797475
+    },
+    {
+      "feature": "Total Fwd Packets",
+      "importance": 0.007579299995616743
+    },
+    {
+      "feature": "Fwd PSH Flags",
+      "importance": 0.007289651909244848
+    },
+    {
+      "feature": "Fwd IAT Std",
+      "importance": 0.007216678088583521
+    },
+    {
+      "feature": "Total Length of Fwd Packets",
+      "importance": 0.007212975200494398
+    },
+    {
+      "feature": "Packet Length Mean",
+      "importance": 0.007053887808880425
+    },
+    {
+      "feature": "Bwd IAT Max",
+      "importance": 0.006618567715825518
+    },
+    {
+      "feature": "Avg Fwd Segment Size",
+      "importance": 0.006158971391783273
+    },
+    {
+      "feature": "Total Backward Packets",
+      "importance": 0.006021481636019256
+    },
+    {
+      "feature": "Idle Mean",
+      "importance": 0.0058227724005795135
+    },
+    {
+      "feature": "Flow IAT Min",
+      "importance": 0.005052570934637427
+    },
+    {
+      "feature": "Active Std",
+      "importance": 0.004411544568056823
+    },
+    {
+      "feature": "Bwd Header Length",
+      "importance": 0.004233119448532147
+    },
+    {
+      "feature": "Idle Std",
+      "importance": 0.003830907701750442
+    },
+    {
+      "feature": "Bwd IAT Mean",
+      "importance": 0.0034294800979473737
+    },
+    {
+      "feature": "act_data_pkt_fwd",
+      "importance": 0.003247283747806894
+    },
+    {
+      "feature": "Idle Max",
+      "importance": 0.00296717623448328
+    },
+    {
+      "feature": "Bwd IAT Std",
+      "importance": 0.002882858663587172
+    },
+    {
+      "feature": "Down/Up Ratio",
+      "importance": 0.0016727125413169837
+    },
+    {
+      "feature": "URG Flag Count",
+      "importance": 0.0016195741941060918
+    },
+    {
+      "feature": "ACK Flag Count",
+      "importance": 0.0013290561718080189
+    },
+    {
+      "feature": "Bwd IAT Min",
+      "importance": 0.0013127859733563364
+    },
+    {
+      "feature": "FIN Flag Count",
+      "importance": 0.0008869372399253146
+    },
+    {
+      "feature": "PSH Flag Count",
+      "importance": 0.000520070853873177
+    },
+    {
+      "feature": "Idle Min",
+      "importance": 0.00048497155957674513
+    },
+    {
+      "feature": "missingindicator_Flow Packets/s",
+      "importance": 1.0672531139834245e-05
+    },
+    {
+      "feature": "missingindicator_Flow Bytes/s",
+      "importance": 8.132805604668101e-06
+    },
+    {
+      "feature": "RST Flag Count",
+      "importance": 6.07220633588225e-20
+    },
+    {
+      "feature": "Bwd PSH Flags",
+      "importance": 0.0
+    },
+    {
+      "feature": "Fwd URG Flags",
+      "importance": 0.0
+    },
+    {
+      "feature": "Bwd URG Flags",
+      "importance": 0.0
+    },
+    {
+      "feature": "CWE Flag Count",
+      "importance": 0.0
+    },
+    {
+      "feature": "ECE Flag Count",
+      "importance": 0.0
+    },
+    {
+      "feature": "Fwd Avg Bytes/Bulk",
+      "importance": 0.0
+    },
+    {
+      "feature": "Fwd Avg Packets/Bulk",
+      "importance": 0.0
+    },
+    {
+      "feature": "Fwd Avg Bulk Rate",
+      "importance": 0.0
+    },
+    {
+      "feature": "Bwd Avg Bytes/Bulk",
+      "importance": 0.0
+    },
+    {
+      "feature": "Bwd Avg Packets/Bulk",
+      "importance": 0.0
+    },
+    {
+      "feature": "Bwd Avg Bulk Rate",
+      "importance": 0.0
+    }
+  ],
+  "isolation_forest": {
+    "threshold": 0.5463645612244808,
+    "calibration": "95th percentile of normal validation novelty scores",
+    "test": {
+      "accuracy": 0.5061021799511826,
+      "precision_macro": 0.5166340627494916,
+      "recall_macro": 0.5094048347786658,
+      "f1_macro": 0.4479192046430286,
+      "anomaly_precision": 0.532608695652174,
+      "anomaly_recall": 0.17966666666666667,
+      "anomaly_f1": 0.26869391824526423,
+      "false_positive_rate": 0.16085699710933515,
+      "labels": [
+        "Abnormal Traffic",
+        "Normal"
+      ],
+      "confusion_matrix": [
+        [
+          1078,
+          4922
+        ],
+        [
+          946,
+          4935
+        ]
+      ],
+      "per_class": {
+        "Abnormal Traffic": {
+          "precision": 0.532608695652174,
+          "recall": 0.17966666666666667,
+          "f1-score": 0.26869391824526423,
+          "support": 6000.0
+        },
+        "Normal": {
+          "precision": 0.5006594298468093,
+          "recall": 0.8391430028906649,
+          "f1-score": 0.627144491040793,
+          "support": 5881.0
+        },
+        "accuracy": 0.5061021799511826,
+        "macro avg": {
+          "precision": 0.5166340627494916,
+          "recall": 0.5094048347786658,
+          "f1-score": 0.4479192046430286,
+          "support": 11881.0
+        },
+        "weighted avg": {
+          "precision": 0.5167940645435678,
+          "recall": 0.5061021799511826,
+          "f1-score": 0.44612408562263184,
+          "support": 11881.0
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "data/cicids2017_subset.csv.gz": "175f04abda38b4cbb5e5e9046fc8672364d742a19c7d62ce3d90a71b8c92eeb0"
+  }
+}
