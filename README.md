@@ -16,6 +16,64 @@ NMPAS is a team-developed King Saud University graduation project combining live
 - Responsive PWA interface, configurable themes and Pingy, a contextual in-app guide.
 - Local administration and restricted invitation-based exhibition mode.
 
+## Application Showcase
+
+The following screenshots are captured from the actual NMPAS application. The overview, alerts and model laboratory illustrate synthetic or benchmark-data workflows; live connectivity checks are a separate feature.
+
+### Network overview — Dark Glass
+
+![NMPAS overview dashboard with simulated performance metrics and charts](docs/images/overview-dark.webp)
+
+### Monitoring and alert management
+
+| Live Network Monitoring | Alert Center |
+|:---:|:---:|
+| [![Live host ICMP monitoring](docs/images/live-network.webp)](docs/images/live-network.webp) | [![Alert center with classification and evidence](docs/images/alert-center.webp)](docs/images/alert-center.webp) |
+| Host ICMP round-trip time, packet loss and estimated jitter for public reference endpoints. | Random Forest classifications with confidence and evidence from synthetic records. |
+
+### Machine learning laboratory
+
+![Model comparison, feature importance and confusion matrix](docs/images/model-laboratory.webp)
+
+Held-out synthetic test results, model comparison, global feature importance and confusion matrix. These results do not represent accuracy on a live production network.
+
+<details>
+<summary><strong>Appearance — Classic and Glass themes</strong></summary>
+
+| Classic | Glass |
+|:---:|:---:|
+| [![Classic theme](docs/images/theme-classic.webp)](docs/images/theme-classic.webp) | [![Glass theme](docs/images/theme-glass.webp)](docs/images/theme-glass.webp) |
+
+Dark Glass is shown in the main dashboard above. Users can select a theme and customize the appearance from the workspace menu.
+
+</details>
+
+<details>
+<summary><strong>Mobile experience and Pingy</strong></summary>
+
+<table>
+<tr>
+<td align="center"><strong>Mobile overview</strong></td>
+<td align="center"><strong>Live network</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/images/mobile-overview.webp"><img src="docs/images/mobile-overview.webp" width="260" alt="Responsive mobile overview"></a></td>
+<td align="center"><a href="docs/images/mobile-live-network.webp"><img src="docs/images/mobile-live-network.webp" width="260" alt="Mobile live ICMP measurements in guest mode"></a></td>
+</tr>
+<tr>
+<td align="center"><strong>Test My Connection</strong></td>
+<td align="center"><strong>Pingy — contextual guide</strong></td>
+</tr>
+<tr>
+<td align="center"><a href="docs/images/mobile-connection-test.webp"><img src="docs/images/mobile-connection-test.webp" width="260" alt="Browser-to-server HTTPS response-time test result"></a></td>
+<td align="center"><a href="docs/images/pingy-assistant.webp"><img src="docs/images/pingy-assistant.webp" width="260" alt="Pingy in-app contextual help panel"></a></td>
+</tr>
+</table>
+
+Test My Connection measures HTTPS response time between the visitor's browser and the application server, not ICMP latency or internet throughput. Mobile screenshots are from separate captured sessions and their readings may differ from the desktop screenshots.
+
+</details>
+
 ## Architecture
 ```mermaid
 flowchart LR
